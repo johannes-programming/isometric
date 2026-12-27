@@ -158,18 +158,13 @@ class Vector:
         self: Self, /, tare: Literal["x", "y", "z"] = "x"
     ) -> _Description:
         """..."""
-        tare = {
-            "x": 0,
-            "y": 1,
-            "z": 2,
-        }[tare]
-        if tare == 0:
+        if tare == "x":
             return _Description(0, self._y, self._z)
-        if tare == 1:
+        if tare == "y":
             return _Description(-self._y, 0, self._z - self._y)
-        if tare == 2:
+        if tare == "z":
             return _Description(-self._z, self._y - self._z, 0)
-        raise NotImplementedError
+        raise TypeError
 
     def digest(self: Self, /) -> _Digest:
         """..."""
