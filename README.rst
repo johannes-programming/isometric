@@ -5,7 +5,7 @@ isometric
 Overview
 --------
 
-Geometry on an isometric grid. 
+Geometry on an isometric grid.
 
 Installation
 ------------
@@ -25,7 +25,7 @@ Links
 -----
 
 * `Download <https://pypi.org/project/isometric/#files>`_
-* `Source <https://github.com/johannes-programming/isometric>`_ 
+* `Source <https://github.com/johannes-programming/isometric>`_
 
 Credits
 -------
