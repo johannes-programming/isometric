@@ -1,7 +1,11 @@
-import math
-import typing
+"""..."""
 
-__all__ = ["Vector"]
+from __future__ import annotations
+
+__all__: list[str] = ["Vector"]
+
+import math
+from typing import Literal, NamedTuple, Self
 
 
 def _div(a, b) -> int:
@@ -13,20 +17,20 @@ def _div(a, b) -> int:
     return ans
 
 
-class _Description(typing.NamedTuple):
+class _Description(NamedTuple):
     x: int = 0
     y: int = 0
     z: int = 0
 
 
-class _Digest(typing.NamedTuple):
+class _Digest(NamedTuple):
     x: float = 0.0
     y: float = 0.0
 
-    def radius(self) -> float:
+    def radius(self: Self, /) -> float:
         return sum((a**2) for a in self) ** 0.5
 
-    def angle(self) -> float:
+    def angle(self: Self, /) -> float:
         try:
             ratio = self.x / self.radius()
         except ZeroDivisionError:
@@ -40,35 +44,35 @@ class _Digest(typing.NamedTuple):
 class Vector:
     #   dunder
 
-    def __abs__(self) -> int | float:
+    def __abs__(self: Self, /) -> int | float:
         desc = self.description()
         values = list(set(desc) - {0})
         if len(values) == 1:
             return abs(values.pop())
         return self.digest().radius()
 
-    def __add__(self, other) -> typing.Self:
+    def __add__(self: Self, /, other) -> Self:
         cls = type(self)
         if type(other) is not cls:
             raise TypeError
         return cls(0, self._y + other._y, self._z + other._z)
 
-    def __bool__(self) -> bool:
+    def __bool__(self: Self, /) -> bool:
         return any(self.description())
 
-    def __eq__(self, other) -> bool:
+    def __eq__(self: Self, /, other) -> bool:
         cls = type(self)
         if type(other) is not cls:
             return False
         return self.description() == other.description()
 
-    def __float__(self) -> float:
+    def __float__(self: Self, /) -> float:
         return float("nan") if self else 0.0
 
-    def __hash__(self) -> int:
+    def __hash__(self: Self, /) -> int:
         return self.description().__hash__()
 
-    def __init__(self, *args, **kwargs) -> None:
+    def __init__(self: Self, /, *args, **kwargs) -> None:
         desc = _Description(*args, **kwargs)
         for a in desc:
             if type(a) is not int:
@@ -76,10 +80,10 @@ class Vector:
         self._y = desc.y - desc.x
         self._z = desc.z - desc.x
 
-    def __int__(self) -> int:
+    def __int__(self: Self, /) -> int:
         return int(float(self))
 
-    def __mul__(self, other) -> float | typing.Self:
+    def __mul__(self: Self, /, other) -> float | Self:
         cls = type(self)
         if type(other) is not cls:
             return cls(
@@ -94,11 +98,11 @@ class Vector:
             + (-0.5 * self._z * other._y)
         )
 
-    def __neg__(self) -> typing.Self:
+    def __neg__(self: Self, /) -> Self:
         cls = type(self)
         return cls(0, -self._y, -self._z)
 
-    def __pow__(self, other: int) -> float | typing.Self:
+    def __pow__(self: Self, /, other: int) -> float | Self:
         if type(other) is not int:
             raise TypeError(other)
         if other < 0:
@@ -108,7 +112,7 @@ class Vector:
             ans *= self
         return ans
 
-    def __rmul__(self, other) -> typing.Self:
+    def __rmul__(self: Self, /, other) -> Self:
         cls = type(self)
         return cls(
             0,
@@ -116,10 +120,10 @@ class Vector:
             other * self._z,
         )
 
-    def __sub__(self, other) -> typing.Self:
+    def __sub__(self: Self, /, other) -> Self:
         return self + (-other)
 
-    def __truediv__(self, other) -> typing.Self:
+    def __truediv__(self: Self, /, other) -> Self:
         cls = type(self)
         y = _div(self._y, other)
         z = _div(self._z, other)
@@ -127,7 +131,9 @@ class Vector:
         return ans
 
     #   public
-    def description(self, tare="x") -> _Description:
+    def description(
+        self: Self, /, tare: Literal["x", "y", "z"] = "x"
+    ) -> _Description:
         tare = {
             "x": 0,
             "y": 1,
@@ -141,13 +147,13 @@ class Vector:
             return _Description(-self._z, self._y - self._z, 0)
         raise NotImplementedError
 
-    def digest(self) -> _Digest:
+    def digest(self: Self, /) -> _Digest:
         x = (3**0.5) * 0.5 * self._y
         y = (-0.5 * self._y) + self._z
         ans = _Digest(x, y)
         return ans
 
-    def factorize(self) -> tuple[int, typing.Self]:
+    def factorize(self: Self, /) -> tuple[int, Self]:
         scale = math.gcd(
             abs(self._y),
             abs(self._z),
@@ -155,13 +161,13 @@ class Vector:
         hint = self / scale
         return (scale, hint)
 
-    def hflip(self) -> typing.Self:
+    def hflip(self: Self, /) -> Self:
         cls = type(self)
         ans = cls(self._y, 0, self._z)
         return ans
 
     @classmethod
-    def linear_dependence(cls, *vectors) -> bool:
+    def linear_dependence(cls: type[Self], /, *vectors) -> bool:
         errors = list()
         for v in vectors:
             if type(v) is not cls:
@@ -175,7 +181,7 @@ class Vector:
         v, w = vectors
         return (v._y * w._z) == (v._z * w._y)
 
-    def rotate(self, amount: int) -> typing.Self:
+    def rotate(self: Self, /, amount: int) -> Self:
         cls = type(self)
         if type(amount) is not int:
             raise TypeError(amount)
@@ -192,7 +198,7 @@ class Vector:
             return cls(vector._y, vector._z, 0)
         raise NotImplementedError
 
-    def vflip(self) -> typing.Self:
+    def vflip(self: Self, /) -> Self:
         cls = type(self)
         ans = cls(-self._y, 0, -self._z)
         return ans
