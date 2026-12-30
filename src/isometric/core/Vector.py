@@ -5,11 +5,13 @@ from __future__ import annotations
 __all__: list[str] = ["Vector"]
 
 import math
-from typing import Literal, NamedTuple, Self
+from typing import Literal, NamedTuple, Self, Any
 
 
-def _div(a, b) -> int:
+def _div(a:Any, b:Any) -> int:
     """..."""
+    ans:Any
+    remainder:Any
     ans, remainder = divmod(a, b)
     if type(ans) is not int:
         raise TypeError(ans)
@@ -55,14 +57,17 @@ class Vector:
 
     def __abs__(self: Self, /) -> int | float:
         """..."""
+        desc:Any
+        values:list[Any]
         desc = self.description()
         values = list(set(desc) - {0})
         if len(values) == 1:
             return abs(values.pop())
         return self.digest().radius()
 
-    def __add__(self: Self, /, other) -> Self:
+    def __add__(self: Self, /, other:Any) -> Self:
         """..."""
+        cls:Any
         cls = type(self)
         if type(other) is not cls:
             raise TypeError
@@ -72,10 +77,9 @@ class Vector:
         """..."""
         return any(self.description())
 
-    def __eq__(self: Self, /, other) -> bool:
+    def __eq__(self: Self, /, other:Any) -> bool:
         """..."""
-        cls = type(self)
-        if type(other) is not cls:
+        if type(other) is not type(self):
             return False
         return self.description() == other.description()
 
@@ -89,6 +93,8 @@ class Vector:
 
     def __init__(self: Self, /, *args, **kwargs) -> None:
         """..."""
+        a:int
+        desc:_Description
         desc = _Description(*args, **kwargs)
         for a in desc:
             if type(a) is not int:
@@ -102,6 +108,7 @@ class Vector:
 
     def __mul__(self: Self, /, other) -> float | Self:
         """..."""
+        cls:type[Self]
         cls = type(self)
         if type(other) is not cls:
             return cls(
@@ -118,11 +125,12 @@ class Vector:
 
     def __neg__(self: Self, /) -> Self:
         """..."""
-        cls = type(self)
-        return cls(0, -self._y, -self._z)
+        return type(self)(0, -self._y, -self._z)
 
-    def __pow__(self: Self, /, other: int) -> float | Self:
+    def __pow__(self: Self, other: int,/) -> float |int| Self:
         """..."""
+        ans:float|int|Self
+        i:int
         if type(other) is not int:
             raise TypeError(other)
         if other < 0:
@@ -132,26 +140,25 @@ class Vector:
             ans *= self
         return ans
 
-    def __rmul__(self: Self, /, other) -> Self:
+    def __rmul__(self: Self, other:Any,/) -> Self:
         """..."""
-        cls = type(self)
-        return cls(
+        return type(self)(
             0,
             other * self._y,
             other * self._z,
         )
 
-    def __sub__(self: Self, /, other) -> Self:
+    def __sub__(self: Self, other:Any, /) -> Self:
         """..."""
         return self + (-other)
 
-    def __truediv__(self: Self, /, other) -> Self:
+    def __truediv__(self: Self, other:Any, /) -> Self:
         """..."""
-        cls = type(self)
+        y:Any
+        z:Any
         y = _div(self._y, other)
         z = _div(self._z, other)
-        ans = cls(0, y, z)
-        return ans
+        return type(self)(0, y, z)
 
     #   public
     def description(
@@ -168,13 +175,16 @@ class Vector:
 
     def digest(self: Self, /) -> _Digest:
         """..."""
+        x:Any
+        y:Any
         x = (3**0.5) * 0.5 * self._y
         y = (-0.5 * self._y) + self._z
-        ans = _Digest(x, y)
-        return ans
+        return _Digest(x, y)
 
     def factorize(self: Self, /) -> tuple[int, Self]:
         """..."""
+        hint:Any
+        scale:Any
         scale = math.gcd(
             abs(self._y),
             abs(self._z),
@@ -184,12 +194,10 @@ class Vector:
 
     def hflip(self: Self, /) -> Self:
         """..."""
-        cls = type(self)
-        ans = cls(self._y, 0, self._z)
-        return ans
+        return type(self)(self._y, 0, self._z)
 
     @classmethod
-    def linear_dependence(cls: type[Self], /, *vectors) -> bool:
+    def linear_dependence(cls: type[Self], /, *vectors:Any) -> bool:
         """..."""
         errors = list()
         for v in vectors:
