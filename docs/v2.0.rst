@@ -19,7 +19,7 @@ Features
 """"""""
 
 ``axis``
-'''''''''''''
+''''''''
 
 ``Axis``
 ========
@@ -52,13 +52,34 @@ This axis points to 12 o-clock on the complex plane.
 
 This function counts the dimensions of the implied linear subspace.
 
-``core.vector``
-'''''''''''''''
+``vector``
+''''''''''
 
 ``Vector(x: SupportsIndex = 0, y: SupportsIndex = 0, z: SupportsIndex = 0)``
 ============================================================================
 
 This class implements the lattice vectors on the isometric grid.
+
+``__add__(other: Vector, /) -> Vector``
+---------------------------------------
+
+``__complex__() -> complex``
+----------------------------
+
+``__eq__(other: object, /) -> bool | NotImplementedType``
+---------------------------------------------------------
+
+``__hash__() -> int``
+---------------------
+
+``__mul__(other: SupportsIndex, /) -> Vector`` ``__rmul__ = __mul__``
+---------------------------------------------------------------------
+
+``__neg__() -> Self``
+---------------------
+
+``__sub__(other: Vector, /) -> Self``
+-------------------------------------
 
 ``coordinates(axis: SupportsIndex = Axis.X, value: SupportsIndex = 0) -> tuple[int, int, int]``
 -----------------------------------------------------------------------------------------------
