@@ -19,7 +19,7 @@ Features
 """"""""
 
 ``axis``
-'''''''''''''
+''''''''
 
 ``Axis``
 ========
@@ -52,8 +52,8 @@ This axis points to 12 o-clock on the complex plane.
 
 This function counts the dimensions of the implied linear subspace.
 
-``core.vector``
-'''''''''''''''
+``vector``
+''''''''''
 
 ``Vector(x: SupportsIndex = 0, y: SupportsIndex = 0, z: SupportsIndex = 0)``
 ============================================================================
