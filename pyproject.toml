@@ -6,7 +6,7 @@ requires = [
 
 [project]
 name = "isometric"
-version = "2.0.0.post0"
+version = "2.0.0"
 description = "Vectors on an isometric grid."
 readme.content-type = "text/x-rst"
 readme.file = "README.rst"
