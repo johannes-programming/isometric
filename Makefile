@@ -125,8 +125,9 @@ test: IGNORE_FAILURE := || true
 test-version: IGNORE_FAILURE :=
 
 test test-version: dist make-isometric logs
+	zip -r -FS logs/root.zip . -x '.*' '*/.*' 'logs/';
 	conda run -n make-isometric python -m pip install "ruff<1,>=0.17";
-	conda run -n make-isometric ruff check --no-fix --exit-zero . >logs/ruff-check.out.txt 2>logs/ruff-check.err.txt $(IGNORE_FAILURE);
+	conda run -n make-isometric ruff check --no-fix . >logs/ruff-check.out.txt 2>logs/ruff-check.err.txt $(IGNORE_FAILURE);
 	conda run -n make-isometric ruff format --check . >logs/ruff-format.out.txt 2>logs/ruff-format.err.txt $(IGNORE_FAILURE);
 	conda run -n make-isometric pip install "style-checker<0.3,>=0.2.46";
 	conda run -n make-isometric python -m style_checker -- "**/*.py" > logs/style.out.txt 2> logs/style.err.txt $(IGNORE_FAILURE);
@@ -138,6 +139,9 @@ test test-version: dist make-isometric logs
 	conda run -n mypy-isometric python -m mypy --exclude build --exclude dist --exclude make --strict . > logs/mypy-dir.out.txt 2> logs/mypy-dir.err.txt $(IGNORE_FAILURE);
 	conda run -n make-isometric pip install "mypy<3,>=2.4" >/dev/null;
 	conda run -n make-isometric python -m mypy --strict -- make > logs/mypy-make.out.txt 2> logs/mypy-make.err.txt $(IGNORE_FAILURE);
+	conda run -n base python make/env.py --python=3.11 --recreate tests-isometric >/dev/null;
+	conda run -n tests-isometric pip install dist/*.tar.gz >/dev/null;
+	conda run -n tests-isometric python run_tests.py > logs/tests.out.txt 2> logs/tests.err.txt $(IGNORE_FAILURE);
 
 toml-sorted: make-isometric
 	conda run -n make-isometric pip install -e make/toml-utils >/dev/null;

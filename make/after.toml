@@ -20,6 +20,13 @@ file = "README.rst"
 
 [project.scripts]
 
+[tool.mypy]
+files = [
+    ".",
+]
+python_version = "3.11"
+strict = true
+
 [tool.pyproject-fmt]
 indent = 4
 keep_full_version = true

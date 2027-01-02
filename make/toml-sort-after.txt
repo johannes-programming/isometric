@@ -10,6 +10,9 @@
 --key=tool
 --sort
 --key=tool
+--key=mypy
+--sort
+--key=tool
 --key=ruff
 --sort
 --key=tool
