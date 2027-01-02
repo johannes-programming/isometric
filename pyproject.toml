@@ -6,7 +6,7 @@ requires = [
 
 [project]
 name = "isometric"
-version = "1.4.0"
+version = "2.0.0"
 description = "Vectors on an isometric grid."
 readme.content-type = "text/x-rst"
 readme.file = "README.rst"
@@ -197,3 +197,10 @@ lint.select = [
 indent = 4
 keep_full_version = true
 max_supported_python = "3.15"
+
+[tool.mypy]
+files = [
+    ".",
+]
+python_version = "3.11"
+strict = true

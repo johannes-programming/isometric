@@ -1,7 +1,9 @@
-"""..."""
+"""Expose axes, vectors, and rank calculations for an isometric grid."""
 
 from __future__ import annotations
 
-__all__: list[str] = ["Vector"]
+__all__: list[str] = ["Axis", "Vector", "rank"]
 
-from ._vectors import Vector
+from isometric.core.axis import Axis
+from isometric.core.rank import rank
+from isometric.core.vector import Vector
