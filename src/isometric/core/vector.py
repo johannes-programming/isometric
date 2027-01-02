@@ -77,6 +77,10 @@ class Vector:
         """Return the additive inverse of the vector."""
         return type(self)(-self._x, -self._y)
 
+    def __repr__(self: Self, /) -> str:
+        """Return representation."""
+        return f"{type(self).__name__}({complex(self)})"
+
     def __sub__(self: Self, other: Vector, /) -> Self:
         """Subtract the other vector from this vector and return the difference."""
         if not isinstance(other, Vector):

@@ -1,0 +1,127 @@
+Overview
+~~~~~~~~
+
+This project implements the isometric grid.
+
+Installation
+~~~~~~~~~~~~
+
+To install ``isometric``, you can use ``pip``. Open your terminal and run:
+
+.. code-block:: shell
+
+    pip install isometric
+
+Features
+~~~~~~~~
+
+``core``
+""""""""
+
+``axis``
+'''''''''''''
+
+``Axis``
+========
+
+This ``IntEnum`` presents the axes on the isometric grid.
+
+``X = 0``
+---------
+
+This axis points to 8 o-clock on the complex plane.
+
+``Y = 1``
+---------
+
+This axis points to 4 o-clock on the complex plane.
+
+``Z = 2``
+---------
+
+This axis points to 12 o-clock on the complex plane.
+
+``o_clock(*, negates: bool = False) -> Literal[2, 4, 6, 8, 10, 12]``
+--------------------------------------------------------------------
+
+``rank``
+''''''''
+
+``rank(*vectors: Vector) -> Literal[0, 1, 2]``
+==============================================
+
+This function counts the dimensions of the implied linear subspace.
+
+``core.vector``
+'''''''''''''''
+
+``Vector(x: SupportsIndex = 0, y: SupportsIndex = 0, z: SupportsIndex = 0)``
+============================================================================
+
+This class implements the lattice vectors on the isometric grid.
+
+``__add__(other: Vector, /) -> Vector``
+---------------------------------------
+
+``__complex__() -> complex``
+----------------------------
+
+``__eq__(other: object, /) -> bool | NotImplementedType``
+---------------------------------------------------------
+
+``__hash__() -> int``
+---------------------
+
+``__mul__(other: SupportsIndex, /) -> Vector`` ``__rmul__ = __mul__``
+---------------------------------------------------------------------
+
+``__neg__() -> Self``
+---------------------
+
+``__repr__() -> str``
+---------------------
+
+.. container:: versionadded
+
+    **Added in version 2.1.**
+
+``__sub__(other: Vector, /) -> Self``
+-------------------------------------
+
+``coordinates(axis: SupportsIndex = Axis.X, value: SupportsIndex = 0) -> tuple[int, int, int]``
+-----------------------------------------------------------------------------------------------
+
+``reflect(o_clock: SupportsIndex = 0) -> Self``
+-----------------------------------------------
+
+``rotate(half_axes: SupportsIndex = 0) -> Self``
+------------------------------------------------
+
+Testing
+~~~~~~~
+
+The ``unittest`` scripts for this project are in its ``tests/`` directory.
+They can be run using the file ``run_tests.py``.
+
+License
+~~~~~~~
+
+This project is licensed under the MIT License.
+
+Links
+~~~~~
+
+- Download: https://pypi.org/project/isometric/#files
+- Index: https://pypi.org/project/isometric/
+- Source: https://github.com/johannes-programming/isometric/
+- Website: https://isometric.johannes-programming.online/
+
+Impressum
+---------
+
+**Johannes Programming**
+
+- Name: Johannes
+- Email: johannes.programming@gmail.com
+- Homepage: https://www.johannes-programming.online/
+- Gravatar: https://www.johannes-programming.fyi/
